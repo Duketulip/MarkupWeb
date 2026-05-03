@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 320px; padding: 10px; font-family: sans-serif; }
+    h3 { margin-top: 0; color: #333; }
+    .current-site { background: #f9f9f9; padding: 10px; border-radius: 5px; margin-bottom: 15px; }
+    label { font-weight: bold; display: block; margin-bottom: 5px; }
+    textarea { width: 100%; height: 80px; box-sizing: border-box; margin-bottom: 10px; resize: none; }
+    button { cursor: pointer; padding: 5px 10px; border: none; border-radius: 3px; }
+    .btn-save { background: #4CAF50; color: white; }
+    .btn-delete { background: #f44336; color: white; float: right; }
+    .all-notes-list { margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; }
+    .note-item { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-bottom: 1px dashed #eee; }
+    .note-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+    .delete-small { color: red; cursor: pointer; }
+  </style>
+</head>
+<body>
+  
+  <div class="current-site">
+    <h3>当前网站设置</h3>
+    <p id="current-host" style="color: #666; font-size: 12px;">正在获取网址...</p>
+    <textarea id="note-input" placeholder="在此输入备注内容..."></textarea>
+    <div>
+      <button id="save-btn" class="btn-save">保存 / 更新</button>
+      <button id="delete-btn" class="btn-delete" style="display:none;">删除备注</button>
+    </div>
+  </div>
+
+  <div class="all-notes-list">
+    <h3>所有备注管理</h3>
+    <div id="notes-list">
+      </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

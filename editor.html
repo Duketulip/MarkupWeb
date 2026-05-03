@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>URL 备注管理中心</title>
+    <link href="quill/quill.snow.css" rel="stylesheet">
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 900px; margin: 0 auto; }
+        h1 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        
+        /* Quill 编辑器容器样式 */
+        #editor-container { height: 250px; margin-bottom: 20px; }
+        
+        /* 确保 Quill 样式正确 */
+        .ql-toolbar.ql-snow { border-radius: 4px 4px 0 0; }
+        .ql-container.ql-snow { border-radius: 0 0 4px 4px; border-top: none; }
+        
+        /* 备注列表样式 */
+        .notes-list { margin-top: 30px; }
+        .note-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid #ddd; margin-bottom: 8px; border-radius: 4px; }
+        .note-item:hover { background-color: #f9f9f9; }
+        .note-content { flex-grow: 1; margin-right: 15px; }
+        .note-actions button { margin-left: 5px; cursor: pointer; }
+        .current-host-input { width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; }
+        .action-btn-primary { background-color: #4CAF50; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+        .action-btn-danger { background-color: #f44336; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>📝 URL 备注管理中心</h1>
+
+    <h2>编辑当前备注</h2>
+    <input type="text" id="current-host-input" placeholder="输入域名 (e.g. google.com)" class="current-host-input">
+    
+    <div id="editor-container"></div>
+    
+    <button id="save-btn" class="action-btn-primary">保存 / 更新备注</button>
+    <button id="delete-btn" class="action-btn-danger" style="display:none;">删除备注</button>
+    
+    <hr>
+    
+    <h2>所有备注列表</h2>
+    <div class="notes-list" id="notes-list">
+        </div>
+
+    <script src="quill/quill.min.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>
